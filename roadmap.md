@@ -1,0 +1,14 @@
+# Silent Interior
+- [x] Four-screen Russian experience and branded design
+- [x] Photo upload and AI room analysis
+- [x] Honest empty product results and comparison
+- [x] Desktop/mobile verification
+- [x] Real product catalogue from Google Sheet with AI-built bundles, totals and adjustments
+- [x] Expanded room parameters, area calculation and update scope passed to AI
+- [x] Restore full catalogue loading and verify all category groups and room types
+- [x] Mint comparison button and compact mobile comparison table
+- [x] Dimension-aware AI guidance and distinct renovation policies
+- [x] Verify sheet-only products and explicit catalogue failures
+- [x] Add flexible room-aware catalogue selection and regression tests
+- [x] Include city and truthful store delivery information in bundle descriptions
+- [x] Verify real room selection without design changes

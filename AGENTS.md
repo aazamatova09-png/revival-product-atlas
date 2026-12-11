@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+## Application rules
+- Keep the interior wizard in a root-scoped React context; room photos remain in memory and are sent only for an explicitly requested analysis, avoiding unnecessary retention.
+- Run image analysis inside a validated server function using the generated AI Gateway contract; no model credentials enter browser code.
+- Products come only from the connected Google Sheet (server-side, cached); the AI picks IDs, and the server resolves them, computes totals from sheet prices and enforces the budget, so no price or link is ever AI-invented.
+- Load the complete sheet using values:batchGet with A1 notation in query parameters and coalesce concurrent reads; this avoids encoded sheet names in gateway paths and fixed row limits before category filtering.
+- Give each screen its own TanStack content route and head metadata so navigation and direct links remain valid.
+- Derive AI catalogue eligibility from the shared renovation policy; finishing-only analysis skips product loading and returns advice without bundles, while other modes use shared room-specific eligibility (including sheet rugs/tiles), prioritize selected groups, resolve IDs and enforce budget to avoid room-blocking category gates.
+- Append city ordering information from resolved products on the server; only actual selected stores are named and unverified delivery remains qualified, so AI omissions cannot hide the city or imply guaranteed stock.

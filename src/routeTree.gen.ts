@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as BudgetRouteImport } from './routes/budget'
+import { Route as CatalogRouteImport } from './routes/catalog'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as ConsultationRouteImport } from './routes/consultation'
+import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as MatchRouteImport } from './routes/match'
+import { Route as PaletteRouteImport } from './routes/palette'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as RoomRouteImport } from './routes/room'
+import { Route as SelectionRouteImport } from './routes/selection'
+import { Route as VisionRouteImport } from './routes/vision'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BudgetRoute = BudgetRouteImport.update({
+  id: '/budget',
+  path: '/budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogRoute = CatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultationRoute = ConsultationRouteImport.update({
+  id: '/consultation',
+  path: '/consultation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatchRoute = MatchRouteImport.update({
+  id: '/match',
+  path: '/match',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaletteRoute = PaletteRouteImport.update({
+  id: '/palette',
+  path: '/palette',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomRoute = RoomRouteImport.update({
+  id: '/room',
+  path: '/room',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SelectionRoute = SelectionRouteImport.update({
+  id: '/selection',
+  path: '/selection',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisionRoute = VisionRouteImport.update({
+  id: '/vision',
+  path: '/vision',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/budget': typeof BudgetRoute
+  '/catalog': typeof CatalogRoute
+  '/compare': typeof CompareRoute
+  '/consultation': typeof ConsultationRoute
+  '/favorites': typeof FavoritesRoute
+  '/journal': typeof JournalRoute
+  '/match': typeof MatchRoute
+  '/palette': typeof PaletteRoute
+  '/projects': typeof ProjectsRoute
+  '/room': typeof RoomRoute
+  '/selection': typeof SelectionRoute
+  '/vision': typeof VisionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/budget': typeof BudgetRoute
+  '/catalog': typeof CatalogRoute
+  '/compare': typeof CompareRoute
+  '/consultation': typeof ConsultationRoute
+  '/favorites': typeof FavoritesRoute
+  '/journal': typeof JournalRoute
+  '/match': typeof MatchRoute
+  '/palette': typeof PaletteRoute
+  '/projects': typeof ProjectsRoute
+  '/room': typeof RoomRoute
+  '/selection': typeof SelectionRoute
+  '/vision': typeof VisionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/budget': typeof BudgetRoute
+  '/catalog': typeof CatalogRoute
+  '/compare': typeof CompareRoute
+  '/consultation': typeof ConsultationRoute
+  '/favorites': typeof FavoritesRoute
+  '/journal': typeof JournalRoute
+  '/match': typeof MatchRoute
+  '/palette': typeof PaletteRoute
+  '/projects': typeof ProjectsRoute
+  '/room': typeof RoomRoute
+  '/selection': typeof SelectionRoute
+  '/vision': typeof VisionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/assistant'
+    | '/budget'
+    | '/catalog'
+    | '/compare'
+    | '/consultation'
+    | '/favorites'
+    | '/journal'
+    | '/match'
+    | '/palette'
+    | '/projects'
+    | '/room'
+    | '/selection'
+    | '/vision'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/assistant'
+    | '/budget'
+    | '/catalog'
+    | '/compare'
+    | '/consultation'
+    | '/favorites'
+    | '/journal'
+    | '/match'
+    | '/palette'
+    | '/projects'
+    | '/room'
+    | '/selection'
+    | '/vision'
+  id:
+    | '__root__'
+    | '/'
+    | '/assistant'
+    | '/budget'
+    | '/catalog'
+    | '/compare'
+    | '/consultation'
+    | '/favorites'
+    | '/journal'
+    | '/match'
+    | '/palette'
+    | '/projects'
+    | '/room'
+    | '/selection'
+    | '/vision'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssistantRoute: typeof AssistantRoute
+  BudgetRoute: typeof BudgetRoute
+  CatalogRoute: typeof CatalogRoute
+  CompareRoute: typeof CompareRoute
+  ConsultationRoute: typeof ConsultationRoute
+  FavoritesRoute: typeof FavoritesRoute
+  JournalRoute: typeof JournalRoute
+  MatchRoute: typeof MatchRoute
+  PaletteRoute: typeof PaletteRoute
+  ProjectsRoute: typeof ProjectsRoute
+  RoomRoute: typeof RoomRoute
+  SelectionRoute: typeof SelectionRoute
+  VisionRoute: typeof VisionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/budget': {
+      id: '/budget'
+      path: '/budget'
+      fullPath: '/budget'
+      preLoaderRoute: typeof BudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog': {
+      id: '/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof CatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultation': {
+      id: '/consultation'
+      path: '/consultation'
+      fullPath: '/consultation'
+      preLoaderRoute: typeof ConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/match': {
+      id: '/match'
+      path: '/match'
+      fullPath: '/match'
+      preLoaderRoute: typeof MatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/palette': {
+      id: '/palette'
+      path: '/palette'
+      fullPath: '/palette'
+      preLoaderRoute: typeof PaletteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/room': {
+      id: '/room'
+      path: '/room'
+      fullPath: '/room'
+      preLoaderRoute: typeof RoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/selection': {
+      id: '/selection'
+      path: '/selection'
+      fullPath: '/selection'
+      preLoaderRoute: typeof SelectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vision': {
+      id: '/vision'
+      path: '/vision'
+      fullPath: '/vision'
+      preLoaderRoute: typeof VisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssistantRoute: AssistantRoute,
+  BudgetRoute: BudgetRoute,
+  CatalogRoute: CatalogRoute,
+  CompareRoute: CompareRoute,
+  ConsultationRoute: ConsultationRoute,
+  FavoritesRoute: FavoritesRoute,
+  JournalRoute: JournalRoute,
+  MatchRoute: MatchRoute,
+  PaletteRoute: PaletteRoute,
+  ProjectsRoute: ProjectsRoute,
+  RoomRoute: RoomRoute,
+  SelectionRoute: SelectionRoute,
+  VisionRoute: VisionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
