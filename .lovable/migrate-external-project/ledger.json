@@ -1,0 +1,9 @@
+[
+{"capability":"code","source":"archive","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"schema consultation_requests","source":"drizzle migration","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"records consultation_requests","source":"old Cloud database","outcome":"migrate","status":"pending","next_action":"user exports CSV"},
+{"capability":"auth","source":"none used","outcome":"not applicable","status":"done","next_action":"none"},
+{"capability":"google sheets catalogue","source":"connector","outcome":"preserve","status":"linked","next_action":"verify"},
+{"capability":"ai gateway","source":"lovable","outcome":"preserve","status":"enabled","next_action":"verify"},
+{"capability":"image assets","source":"other project CDN","outcome":"preserve","status":"check","next_action":"verify load"}
+]
