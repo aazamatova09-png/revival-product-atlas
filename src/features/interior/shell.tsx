@@ -36,7 +36,7 @@ export function TopBar() {
 export function AssistantFab() {
   const path = useLocation({ select: l => l.pathname });
   if (path === '/assistant') return null;
-  return <Link to="/assistant" className="assistant-fab" aria-label="Спросить ИИ-дизайнера"><Sparkles size={22} /></Link>;
+  return <Link to="/assistant" className="assistant-fab" aria-label="Спросить ИИ-дизайнера" title="Silent Assistant"><Sparkles size={22} /></Link>;
 }
 export function Footer() {
   return <footer className="site-footer container"><span><Sofa size={16} /> Silent Interior</span><span>Меньше шума. Больше вашего стиля.</span><Link to="/consultation">Оставить заявку <ArrowUpRight size={14} /></Link></footer>;

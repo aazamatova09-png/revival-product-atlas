@@ -2,13 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import type { Analysis, Product, RoomInput } from './rules';
 
 const initial: RoomInput = { photo: '', room: 'Гостиная', budget: 300000, style: 'Скандинавский', customStyle: '', categories: ['Диван', 'Свет', 'Декор'], length: null, width: null, area: null, updateScope: 'Дополнить интерьер', city: 'Алматы', adjustment: '' };
-export type ChatMessage = { role: 'user' | 'assistant'; text: string };
+export type ChatMessage = { role: 'user' | 'assistant'; text: string; photo?: boolean };
+export type SavedPalette = { name: string; colors: string[] };
 export type Estimate = { area: number; works: string[]; total: number } | null;
-export type Project = { id: string; name: string; updatedAt: string; input: RoomInput; analysis: Analysis | null; palette: string | null; selectedBundle: number | null; estimate: Estimate; visuals: string[]; chat: ChatMessage[] };
+export type Project = { id: string; name: string; updatedAt: string; input: RoomInput; analysis: Analysis | null; palette: string | null; selectedBundle: number | null; estimate: Estimate; visuals: string[]; chat: ChatMessage[]; palettes: SavedPalette[] };
 const STORAGE = 'silent-interior-project';
 const PROJECTS = 'silent-interior-projects';
 const FAVORITES = 'silent-interior-favorites';
-const newProject = (): Project => ({ id: String(Date.now()), name: 'Новый проект', updatedAt: new Date().toISOString(), input: initial, analysis: null, palette: null, selectedBundle: null, estimate: null, visuals: [], chat: [] });
+const newProject = (): Project => ({ id: String(Date.now()), name: 'Новый проект', updatedAt: new Date().toISOString(), input: initial, analysis: null, palette: null, selectedBundle: null, estimate: null, visuals: [], chat: [], palettes: [] });
 
 // localStorage has ~5 MB; photos and renders are dropped from storage when they do not fit.
 function save(key: string, value: unknown, lite?: () => unknown) {
@@ -54,7 +55,7 @@ export function InteriorProvider({ children }: { children: ReactNode }) {
   const value: Ctx = {
     project, update, input: project.input, setInput, analysis: project.analysis, setAnalysis,
     projects, saveProject,
-    openProject: id => { const p = projects.find(x => x.id === id); if (p) setProject(p); },
+    openProject: id => { const p = projects.find(x => x.id === id); if (p) setProject({ ...newProject(), ...p }); },
     deleteProject: id => setProjects(list => list.filter(p => p.id !== id)),
     startNew: () => setProject(newProject()),
     favorites, toggleFavorite: p => setFavorites(list => list.some(x => x.id === p.id) ? list.filter(x => x.id !== p.id) : [p, ...list]),

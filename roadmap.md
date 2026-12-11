@@ -12,3 +12,6 @@
 - [x] Add flexible room-aware catalogue selection and regression tests
 - [x] Include city and truthful store delivery information in bundle descriptions
 - [x] Verify real room selection without design changes
+- [x] Silent Vision, Silent Palette and Silent Assistant AI pages
+- [ ] Restore logo and hero photo (waiting for the image files)
+- [ ] Import old consultation requests (waiting for export or "skip")

@@ -36,3 +36,6 @@ use the editor.
 - Give each screen its own TanStack content route and head metadata so navigation and direct links remain valid.
 - Derive AI catalogue eligibility from the shared renovation policy; finishing-only analysis skips product loading and returns advice without bundles, while other modes use shared room-specific eligibility (including sheet rugs/tiles), prioritize selected groups, resolve IDs and enforce budget to avoid room-blocking category gates.
 - Append city ordering information from resolved products on the server; only actual selected stores are named and unverified delivery remains qualified, so AI omissions cannot hide the city or imply guaranteed stock.
+- Vision prompts are built server-side by `buildVisionPrompt` in features/interior/vision.ts; geometry/window/door/perspective preservation is always included and the mode overrides the furniture keep-toggle, so the client cannot drop those rules.
+- The assistant receives the live sheet catalogue (filtered to the project budget) server-side and may name only those products; chat photos are sent with one message and never stored in history, to keep localStorage small.
+- Palettes come from a strict JSON-schema AI call; HEX values are validated server-side and saved palettes live in the project's `palettes` list.
