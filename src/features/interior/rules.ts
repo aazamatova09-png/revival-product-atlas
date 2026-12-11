@@ -150,3 +150,13 @@ export function estimateRenovation(area: number, works: RenovationWork[], furnit
   const worksTotal = Math.round(works.reduce((sum, w) => sum + renovationWorks[w] * area, 0));
   return { worksTotal, furnitureTotal, total: worksTotal + furnitureTotal };
 }
+
+export type MatchStatus = 'Подходит' | 'Частично подходит' | 'Требуется уточнение';
+/** Cost criterion is computed from sheet prices, never by the AI: within what is left of the budget fits, within the whole budget partly fits. */
+export function costStatus(price: number, budget: number, spent: number): { status: MatchStatus; note: string } {
+  if (!(budget > 0)) return { status: 'Требуется уточнение', note: 'Бюджет проекта не указан.' };
+  const left = budget - spent;
+  if (price <= left) return { status: 'Подходит', note: `${formatMoney(price)} — в пределах остатка бюджета (${formatMoney(left)}).` };
+  if (price <= budget) return { status: 'Частично подходит', note: `${formatMoney(price)} — в пределах бюджета ${formatMoney(budget)}, но больше остатка (${formatMoney(Math.max(0, left))}).` };
+  return { status: 'Требуется уточнение', note: `${formatMoney(price)} — дороже всего бюджета ${formatMoney(budget)}.` };
+}

@@ -7,6 +7,7 @@ import { useInterior } from '@/features/interior/context';
 import { chatWithDesigner } from '@/features/interior/studio.functions';
 import { formatMoney } from '@/features/interior/rules';
 import { readPhoto } from '@/features/interior/photo';
+import { renderText } from '@/features/interior/rich-text';
 import { pageHead, PageIntro } from '@/features/interior/shell';
 
 export const Route = createFileRoute('/assistant')({ head: () => pageHead('Silent Assistant — ИИ-дизайнер', 'Чат с ИИ-дизайнером: стиль, цвет, свет, планировка и реальные товары в рамках бюджета.'), component: Assistant });
@@ -63,5 +64,3 @@ function Assistant() {
   </main>;
 }
 
-// Bold-only Markdown: the assistant uses **text** for emphasis.
-const renderText = (t: string) => t.split(/\*\*(.+?)\*\*/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part.replace(/^#{1,4}\s+/gm, ''));

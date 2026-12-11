@@ -13,5 +13,6 @@
 - [x] Include city and truthful store delivery information in bundle descriptions
 - [x] Verify real room selection without design changes
 - [x] Silent Vision, Silent Palette and Silent Assistant AI pages
+- [x] Silent Budget, Silent Catalog with RoomMatch, Silent Journal
 - [ ] Restore logo and hero photo (waiting for the image files)
 - [ ] Import old consultation requests (waiting for export or "skip")

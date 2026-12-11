@@ -16,13 +16,14 @@ import { Route as CatalogRouteImport } from './routes/catalog'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as FavoritesRouteImport } from './routes/favorites'
-import { Route as JournalRouteImport } from './routes/journal'
 import { Route as MatchRouteImport } from './routes/match'
 import { Route as PaletteRouteImport } from './routes/palette'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RoomRouteImport } from './routes/room'
 import { Route as SelectionRouteImport } from './routes/selection'
 import { Route as VisionRouteImport } from './routes/vision'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
+import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -59,11 +60,6 @@ const FavoritesRoute = FavoritesRouteImport.update({
   path: '/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
-const JournalRoute = JournalRouteImport.update({
-  id: '/journal',
-  path: '/journal',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MatchRoute = MatchRouteImport.update({
   id: '/match',
   path: '/match',
@@ -94,6 +90,16 @@ const VisionRoute = VisionRouteImport.update({
   path: '/vision',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/journal/',
+  path: '/journal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalSlugRoute = JournalSlugRouteImport.update({
+  id: '/journal/$slug',
+  path: '/journal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -103,13 +109,14 @@ export interface FileRoutesByFullPath {
   '/compare': typeof CompareRoute
   '/consultation': typeof ConsultationRoute
   '/favorites': typeof FavoritesRoute
-  '/journal': typeof JournalRoute
   '/match': typeof MatchRoute
   '/palette': typeof PaletteRoute
   '/projects': typeof ProjectsRoute
   '/room': typeof RoomRoute
   '/selection': typeof SelectionRoute
   '/vision': typeof VisionRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -119,13 +126,14 @@ export interface FileRoutesByTo {
   '/compare': typeof CompareRoute
   '/consultation': typeof ConsultationRoute
   '/favorites': typeof FavoritesRoute
-  '/journal': typeof JournalRoute
   '/match': typeof MatchRoute
   '/palette': typeof PaletteRoute
   '/projects': typeof ProjectsRoute
   '/room': typeof RoomRoute
   '/selection': typeof SelectionRoute
   '/vision': typeof VisionRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/journal': typeof JournalIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -136,13 +144,14 @@ export interface FileRoutesById {
   '/compare': typeof CompareRoute
   '/consultation': typeof ConsultationRoute
   '/favorites': typeof FavoritesRoute
-  '/journal': typeof JournalRoute
   '/match': typeof MatchRoute
   '/palette': typeof PaletteRoute
   '/projects': typeof ProjectsRoute
   '/room': typeof RoomRoute
   '/selection': typeof SelectionRoute
   '/vision': typeof VisionRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -154,13 +163,14 @@ export interface FileRouteTypes {
     | '/compare'
     | '/consultation'
     | '/favorites'
-    | '/journal'
     | '/match'
     | '/palette'
     | '/projects'
     | '/room'
     | '/selection'
     | '/vision'
+    | '/journal/$slug'
+    | '/journal/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -170,13 +180,14 @@ export interface FileRouteTypes {
     | '/compare'
     | '/consultation'
     | '/favorites'
-    | '/journal'
     | '/match'
     | '/palette'
     | '/projects'
     | '/room'
     | '/selection'
     | '/vision'
+    | '/journal/$slug'
+    | '/journal'
   id:
     | '__root__'
     | '/'
@@ -186,13 +197,14 @@ export interface FileRouteTypes {
     | '/compare'
     | '/consultation'
     | '/favorites'
-    | '/journal'
     | '/match'
     | '/palette'
     | '/projects'
     | '/room'
     | '/selection'
     | '/vision'
+    | '/journal/$slug'
+    | '/journal/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -203,13 +215,14 @@ export interface RootRouteChildren {
   CompareRoute: typeof CompareRoute
   ConsultationRoute: typeof ConsultationRoute
   FavoritesRoute: typeof FavoritesRoute
-  JournalRoute: typeof JournalRoute
   MatchRoute: typeof MatchRoute
   PaletteRoute: typeof PaletteRoute
   ProjectsRoute: typeof ProjectsRoute
   RoomRoute: typeof RoomRoute
   SelectionRoute: typeof SelectionRoute
   VisionRoute: typeof VisionRoute
+  JournalSlugRoute: typeof JournalSlugRoute
+  JournalIndexRoute: typeof JournalIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -263,13 +276,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/journal': {
-      id: '/journal'
-      path: '/journal'
-      fullPath: '/journal'
-      preLoaderRoute: typeof JournalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/match': {
       id: '/match'
       path: '/match'
@@ -312,6 +318,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal/': {
+      id: '/journal/'
+      path: '/journal'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/$slug': {
+      id: '/journal/$slug'
+      path: '/journal/$slug'
+      fullPath: '/journal/$slug'
+      preLoaderRoute: typeof JournalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -323,13 +343,14 @@ const rootRouteChildren: RootRouteChildren = {
   CompareRoute: CompareRoute,
   ConsultationRoute: ConsultationRoute,
   FavoritesRoute: FavoritesRoute,
-  JournalRoute: JournalRoute,
   MatchRoute: MatchRoute,
   PaletteRoute: PaletteRoute,
   ProjectsRoute: ProjectsRoute,
   RoomRoute: RoomRoute,
   SelectionRoute: SelectionRoute,
   VisionRoute: VisionRoute,
+  JournalSlugRoute: JournalSlugRoute,
+  JournalIndexRoute: JournalIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

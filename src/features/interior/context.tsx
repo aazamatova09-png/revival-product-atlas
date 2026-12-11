@@ -5,11 +5,12 @@ const initial: RoomInput = { photo: '', room: 'Гостиная', budget: 300000
 export type ChatMessage = { role: 'user' | 'assistant'; text: string; photo?: boolean };
 export type SavedPalette = { name: string; colors: string[] };
 export type Estimate = { area: number; works: string[]; total: number } | null;
-export type Project = { id: string; name: string; updatedAt: string; input: RoomInput; analysis: Analysis | null; palette: string | null; selectedBundle: number | null; estimate: Estimate; visuals: string[]; chat: ChatMessage[]; palettes: SavedPalette[] };
+export type Project = { id: string; name: string; updatedAt: string; input: RoomInput; analysis: Analysis | null; palette: string | null; selectedBundle: number | null; estimate: Estimate; visuals: string[]; chat: ChatMessage[]; palettes: SavedPalette[]; items: Product[] };
 const STORAGE = 'silent-interior-project';
 const PROJECTS = 'silent-interior-projects';
 const FAVORITES = 'silent-interior-favorites';
-const newProject = (): Project => ({ id: String(Date.now()), name: 'Новый проект', updatedAt: new Date().toISOString(), input: initial, analysis: null, palette: null, selectedBundle: null, estimate: null, visuals: [], chat: [], palettes: [] });
+const ARTICLES = 'silent-interior-articles';
+const newProject = (): Project => ({ id: String(Date.now()), name: 'Новый проект', updatedAt: new Date().toISOString(), input: initial, analysis: null, palette: null, selectedBundle: null, estimate: null, visuals: [], chat: [], palettes: [], items: [] });
 
 // localStorage has ~5 MB; photos and renders are dropped from storage when they do not fit.
 function save(key: string, value: unknown, lite?: () => unknown) {
@@ -24,6 +25,8 @@ type Ctx = {
   analysis: Analysis | null; setAnalysis: (a: Analysis | null) => void;
   projects: Project[]; saveProject: (name?: string) => void; openProject: (id: string) => void; deleteProject: (id: string) => void; startNew: () => void;
   favorites: Product[]; toggleFavorite: (p: Product) => void;
+  toggleItem: (p: Product) => void;
+  savedArticles: string[]; toggleArticle: (slug: string) => void;
 };
 const InteriorContext = createContext<Ctx | null>(null);
 
@@ -31,18 +34,21 @@ export function InteriorProvider({ children }: { children: ReactNode }) {
   const [project, setProject] = useState<Project>(newProject);
   const [projects, setProjects] = useState<Project[]>([]);
   const [favorites, setFavorites] = useState<Product[]>([]);
+  const [savedArticles, setSavedArticles] = useState<string[]>([]);
   const loaded = useRef(false);
   useEffect(() => {
     try {
       const p = localStorage.getItem(STORAGE); if (p) setProject({ ...newProject(), ...JSON.parse(p) });
       setProjects(JSON.parse(localStorage.getItem(PROJECTS) || '[]'));
       setFavorites(JSON.parse(localStorage.getItem(FAVORITES) || '[]'));
+      setSavedArticles(JSON.parse(localStorage.getItem(ARTICLES) || '[]'));
     } catch { /* corrupted storage */ }
     loaded.current = true;
   }, []);
   useEffect(() => { if (loaded.current) save(STORAGE, project, () => strip(project)); }, [project]);
   useEffect(() => { if (loaded.current) save(PROJECTS, projects, () => projects.map(strip)); }, [projects]);
   useEffect(() => { if (loaded.current) save(FAVORITES, favorites); }, [favorites]);
+  useEffect(() => { if (loaded.current) save(ARTICLES, savedArticles); }, [savedArticles]);
 
   const update = useCallback((patch: Partial<Project>) => setProject(p => ({ ...p, ...patch, updatedAt: new Date().toISOString() })), []);
   const setInput: Ctx['setInput'] = useCallback(action => setProject(p => ({ ...p, input: typeof action === 'function' ? action(p.input) : action })), []);
@@ -59,6 +65,8 @@ export function InteriorProvider({ children }: { children: ReactNode }) {
     deleteProject: id => setProjects(list => list.filter(p => p.id !== id)),
     startNew: () => setProject(newProject()),
     favorites, toggleFavorite: p => setFavorites(list => list.some(x => x.id === p.id) ? list.filter(x => x.id !== p.id) : [p, ...list]),
+    toggleItem: p => setProject(pr => ({ ...pr, updatedAt: new Date().toISOString(), items: pr.items.some(x => x.id === p.id) ? pr.items.filter(x => x.id !== p.id) : [p, ...pr.items] })),
+    savedArticles, toggleArticle: slug => setSavedArticles(list => list.includes(slug) ? list.filter(s => s !== slug) : [slug, ...list]),
   };
   return <InteriorContext.Provider value={value}>{children}</InteriorContext.Provider>;
 }

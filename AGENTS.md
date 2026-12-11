@@ -39,3 +39,6 @@ use the editor.
 - Vision prompts are built server-side by `buildVisionPrompt` in features/interior/vision.ts; geometry/window/door/perspective preservation is always included and the mode overrides the furniture keep-toggle, so the client cannot drop those rules.
 - The assistant receives the live sheet catalogue (filtered to the project budget) server-side and may name only those products; chat photos are sent with one message and never stored in history, to keep localStorage small.
 - Palettes come from a strict JSON-schema AI call; HEX values are validated server-side and saved palettes live in the project's `palettes` list.
+- Room geometry and material quantities are pure functions in features/interior/budget.ts (tested); the budget page only collects input, so maths stays verifiable.
+- RoomMatch's cost criterion is computed server-side from sheet prices via `costStatus`; the AI judges only colour, style and size, so it cannot misstate affordability.
+- Journal articles are static data in features/studio/journal.ts, listed at /journal and opened at /journal/$slug (separate route files, no layout).
