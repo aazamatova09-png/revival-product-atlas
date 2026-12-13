@@ -88,6 +88,10 @@
 .hero-note { display: flex; align-items: center; gap: 7px; margin-top: 18px; font-size: 11px; color: var(--muted-foreground); }
 .hero-visual { position: relative; min-width: 0; }
 .hero-photo { display: block; width: 100%; aspect-ratio: 1.06; object-fit: cover; border-radius: 120px 18px 18px 18px; }
+.hero-photo-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; height: auto; background: var(--card); color: var(--primary); text-align: center; padding: 28px; border: 1px solid var(--border); }
+.hero-photo-fallback span { font-size: 24px; }
+.hero-photo-fallback p { font-size: 13px; color: var(--muted-foreground); }
+.hero-photo:not(.hero-photo-fallback) { height: auto; }
 .photo-label { position: absolute; bottom: 18px; left: 18px; right: 18px; background: var(--card); border-radius: 10px; padding: 14px 17px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; box-shadow: var(--soft-shadow); }
 .photo-label strong { display: block; color: var(--primary); font-size: 12px; font-weight: 500; }
 .photo-label p { font-size: 10px; color: var(--muted-foreground); margin-top: 4px; }

@@ -29,6 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 ## Application rules
+- The homepage hero uses a project-owned CDN asset and an in-page fallback on image failure, keeping the reserved image area stable without retry loops.
 - Keep the interior wizard in a root-scoped React context; room photos remain in memory and are sent only for an explicitly requested analysis, avoiding unnecessary retention.
 - Run image analysis inside a validated server function using the generated AI Gateway contract; no model credentials enter browser code.
 - Products come only from the connected Google Sheet (server-side, cached); the AI picks IDs, and the server resolves them, computes totals from sheet prices and enforces the budget, so no price or link is ever AI-invented.
